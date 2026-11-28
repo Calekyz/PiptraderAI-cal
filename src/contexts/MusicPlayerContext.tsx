@@ -101,6 +101,28 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const prev = useCallback(() => setIndex((i) => (i - 1 + tracks.length) % tracks.length), [tracks.length]);
   const attemptAutoplay = useCallback(() => { if (localStorage.getItem('music_enabled') === 'true') play(); }, [play]);
 
+  // Auto-start music on the FIRST click anywhere in the app
+  // (login button counts as a user gesture → browser allows play)
+  useEffect(() => {
+    if (localStorage.getItem('music_enabled') === 'false') return;
+
+    const start = () => {
+      if (!playerRef.current) return;
+      if (!isReady) {
+        pendingPlayRef.current = true;
+        return;
+      }
+      tryPlay();
+      // Only stop listening once playback actually started
+      if (playerRef.current.getPlayerState?.() === 1) {
+        document.removeEventListener('click', start, true);
+      }
+    };
+
+    document.addEventListener('click', start, true);
+    return () => document.removeEventListener('click', start, true);
+  }, [isReady, tryPlay]);
+
   return (
     <MusicPlayerContext.Provider value={{ isPlaying, isReady, isBlocked, play, pause, next, prev, attemptAutoplay }}>
       <div id="global-music-player" style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }} />
