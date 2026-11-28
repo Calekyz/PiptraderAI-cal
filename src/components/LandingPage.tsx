@@ -214,7 +214,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             backgroundImage: `linear-gradient(rgba(5, 6, 11, 0.30), rgba(5, 6, 11, 0.62)), radial-gradient(circle at 50% 40%, rgba(14, 23, 42, 0.10) 0%, rgba(5, 7, 17, 0.65) 85%), url('/hero-cyber-poster.png')`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat'
+            backgroundRepeat: 'no-repeat',
+            backgroundAttachment: 'fixed'
           }}
         />
 
