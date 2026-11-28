@@ -289,6 +289,8 @@ export interface AdminSettingsEntity {
   aiVerificationsUsed: number;   // rolling counter for /api/ai/verify-signal
   // ── Tutorial videos (id -> youtube URL) ──
   tutorialVideos: Record<string, string>;
+  musicTrack1Url?: string;
+  musicTrack2Url?: string;
 }
 
 export interface JournalTradeEntity {
