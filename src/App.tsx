@@ -359,7 +359,6 @@ export default function App() {
   }
 
   return (
-    <MusicPlayerProvider>
     <div className="min-h-screen bg-white dark:bg-[#07080d] text-[#0f172a] dark:text-[#f8fafc] flex flex-col font-sans selection:bg-purple-500/20 selection:text-purple-700 relative overflow-x-hidden transition-colors duration-200">
       {currentView !== 'dashboard' && <ForexTicker />}
 
@@ -461,7 +460,6 @@ export default function App() {
         initialTab={novaInitialTab}
       />
     </div>
-    {!isAdminPanel && <MusicPlayerButton />}
-    </MusicPlayerProvider>
+    {/* Music button temporarily disabled to isolate crash */}
   );
 }
