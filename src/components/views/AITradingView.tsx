@@ -809,7 +809,7 @@ export const AITradingView: React.FC<AITradingViewProps> = ({
           </button>
                 <div className="ai-execute-btn mt-2">
                   <ExecuteTradeButton
-                    symbol={quote?.symbol || 'XAUUSD.vcn'}
+                    symbol={selectedAsset.symbol.replace('/', '') || 'XAUUSD.vcn'}
                     side="buy"
                     volume={0.1}
                     comment="from_ai_trading"
