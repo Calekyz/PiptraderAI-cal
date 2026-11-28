@@ -374,6 +374,21 @@ const PORT = 3000;
 
 app.use(express.json({ limit: '10mb' }));
 app.use(sqlRouter);
+app.get('/api/public/music', (req, res) => {
+  try {
+    const cfg = db.getAdminSettings();
+    res.json({
+      track1Url: cfg.musicTrack1Url || 'https://youtu.be/1ZYbU82GVz4',
+      track2Url: cfg.musicTrack2Url || 'https://youtu.be/4m56SLWoogk',
+    });
+  } catch {
+    res.json({
+      track1Url: 'https://youtu.be/1ZYbU82GVz4',
+      track2Url: 'https://youtu.be/4m56SLWoogk',
+    });
+  }
+});
+
 app.use(forexFactoryRouter);
 
 // Lazy initialization of Gemini client

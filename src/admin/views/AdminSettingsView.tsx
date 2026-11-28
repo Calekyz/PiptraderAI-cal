@@ -29,7 +29,9 @@ export const AdminSettingsView: React.FC = () => {
     elitePriceUsd: 199,
     autoCloseResolvedTicketsDays: 7,
     securityEnforceMfa: true,
-    sessionTimeoutMinutes: 120
+    sessionTimeoutMinutes: 120,
+    musicTrack1Url: 'https://youtu.be/1ZYbU82GVz4',
+    musicTrack2Url: 'https://youtu.be/4m56SLWoogk'
   });
 
   const [loading, setLoading] = useState(true);
@@ -135,6 +137,30 @@ export const AdminSettingsView: React.FC = () => {
                 className="w-full px-3 py-2 bg-[#161a30] border border-[#262b49] rounded-xl text-xs text-white"
               />
             </div>
+
+              {/* Music Background URLs */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-700/60">
+                <div>
+                  <label className="block text-xs font-medium text-slate-400 mb-1">Music Track 1 URL (YouTube)</label>
+                  <input
+                    type="url"
+                    value={settings.musicTrack1Url || ''}
+                    onChange={(e) => setSettings({ ...settings, musicTrack1Url: e.target.value })}
+                    placeholder="https://youtu.be/..."
+                    className="w-full rounded-lg bg-[#0a0c14] border border-slate-700 px-3 py-2 text-sm text-white focus:border-emerald-500 outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-slate-400 mb-1">Music Track 2 URL (YouTube)</label>
+                  <input
+                    type="url"
+                    value={settings.musicTrack2Url || ''}
+                    onChange={(e) => setSettings({ ...settings, musicTrack2Url: e.target.value })}
+                    placeholder="https://youtu.be/..."
+                    className="w-full rounded-lg bg-[#0a0c14] border border-slate-700 px-3 py-2 text-sm text-white focus:border-emerald-500 outline-none"
+                  />
+                </div>
+              </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">

@@ -201,7 +201,9 @@ export interface AdminSettings {
   autoCloseResolvedTicketsDays: number;
   securityEnforceMfa: boolean;
   sessionTimeoutMinutes: number;
-}
+
+  musicTrack1Url?: string;
+  musicTrack2Url?: string;}
 
 export interface AdminBroadcast {
   id: string;
