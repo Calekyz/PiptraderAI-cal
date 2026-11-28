@@ -460,6 +460,17 @@ export default function App() {
         onClose={() => setIsNovaOpen(false)}
         initialTab={novaInitialTab}
       />
+
+      {/* Test button — left-middle (isolated test) */}
+      {!isAdminPanel && (
+        <button
+          onClick={() => setIsNovaOpen(true)}
+          title="Test button — open Nova AI"
+          className="fixed top-1/2 left-4 -translate-y-1/2 z-[99] w-12 h-12 rounded-full bg-gradient-to-br from-emerald-500 to-green-600 text-white shadow-xl shadow-emerald-500/40 hover:scale-110 active:scale-95 transition-transform flex items-center justify-center border border-emerald-300/40"
+        >
+          <Sparkles className="w-5 h-5" />
+        </button>
+      )}
     </div>
     {false && <MusicPlayerButton />}
     </MusicPlayerProvider>
