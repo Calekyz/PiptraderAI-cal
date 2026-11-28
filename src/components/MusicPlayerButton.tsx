@@ -11,26 +11,30 @@ export const MusicPlayerButton: React.FC = () => {
     else play();
   };
 
-  // Collapsed: simple round icon — no arbitrary CSS values
+  // Collapsed: centered icon above bottom nav
   if (!isExpanded) {
     return (
       <button
         onClick={() => setIsExpanded(true)}
         title="Open music player"
         aria-label="Open music player"
-        className="fixed bottom-4 left-4 z-[100] w-14 h-14 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 shadow-lg shadow-emerald-500/50 hover:scale-110 active:scale-95 transition-transform flex items-center justify-center border border-emerald-400/40 relative"
+        className={`fixed bottom-20 left-1/2 -translate-x-1/2 z-[100] w-14 h-14 rounded-full transition-all hover:scale-110 active:scale-95 flex items-center justify-center border relative ${
+          isPlaying
+            ? 'bg-red-500 hover:bg-red-400 border-red-300/40 shadow-lg shadow-red-500/50'
+            : 'bg-gradient-to-br from-purple-500 to-purple-600 hover:from-purple-400 hover:to-purple-500 border-purple-300/40 shadow-lg shadow-purple-500/50'
+        }`}
       >
         <Music2 className={`w-6 h-6 text-white ${isPlaying ? 'animate-pulse' : 'opacity-80'}`} />
         {isPlaying && (
-          <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#07080d] animate-pulse" />
+          <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-red-300 border-2 border-[#07080d] animate-pulse" />
         )}
       </button>
     );
   }
 
-  // Expanded: full pill with controls
+  // Expanded: centered pill with controls
   return (
-    <div className="fixed bottom-4 left-4 z-[100] flex items-center gap-1.5 p-1.5 rounded-full bg-[#0d1020]/95 backdrop-blur-md border border-slate-700/60 shadow-xl">
+    <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-1.5 p-1.5 rounded-full bg-[#0d1020]/95 backdrop-blur-md border border-slate-700/60 shadow-xl">
       <button
         onClick={() => setIsExpanded(false)}
         title="Collapse"
@@ -48,7 +52,13 @@ export const MusicPlayerButton: React.FC = () => {
       <button
         onClick={handlePlayPause}
         title={isBlocked ? 'Tap to enable music' : isPlaying ? 'Pause' : 'Play'}
-        className={`p-2 rounded-full transition ${isBlocked ? 'bg-amber-500 animate-pulse text-white' : 'bg-emerald-500 hover:bg-emerald-400 text-white'}`}
+        className={`p-2 rounded-full transition text-white ${
+          isBlocked
+            ? 'bg-amber-500 animate-pulse'
+            : isPlaying
+              ? 'bg-red-500 hover:bg-red-400'
+              : 'bg-purple-500 hover:bg-purple-400'
+        }`}
       >
         {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
       </button>
