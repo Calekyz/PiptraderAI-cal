@@ -23,6 +23,7 @@ function extractVideoId(url: string): string {
 const DEFAULT_TRACKS: PlaylistItem[] = [
   { videoId: '1ZYbU82GVz4' },
   { videoId: '4m56SLWoogk' },
+  { videoId: 'rtDvIR7N6d8' },
 ];
 
 export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -38,7 +39,7 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
     fetch('/api/public/music')
       .then((r) => r.json())
       .then((d) => {
-        const urls: string[] = [d.track1Url, d.track2Url].filter(Boolean);
+        const urls: string[] = [d.track1Url, d.track2Url, d.track3Url].filter(Boolean);
         if (urls.length) {
           setTracks(urls.map((u) => ({ videoId: extractVideoId(u) })));
         }

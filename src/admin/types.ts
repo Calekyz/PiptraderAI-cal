@@ -203,7 +203,8 @@ export interface AdminSettings {
   sessionTimeoutMinutes: number;
 
   musicTrack1Url?: string;
-  musicTrack2Url?: string;}
+  musicTrack2Url?: string;
+  musicTrack3Url?: string;}
 
 export interface AdminBroadcast {
   id: string;

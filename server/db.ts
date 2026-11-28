@@ -291,6 +291,7 @@ export interface AdminSettingsEntity {
   tutorialVideos: Record<string, string>;
   musicTrack1Url?: string;
   musicTrack2Url?: string;
+  musicTrack3Url?: string;
 }
 
 export interface JournalTradeEntity {

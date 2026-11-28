@@ -31,7 +31,8 @@ export const AdminSettingsView: React.FC = () => {
     securityEnforceMfa: true,
     sessionTimeoutMinutes: 120,
     musicTrack1Url: 'https://youtu.be/1ZYbU82GVz4',
-    musicTrack2Url: 'https://youtu.be/4m56SLWoogk'
+    musicTrack2Url: 'https://youtu.be/4m56SLWoogk',
+    musicTrack3Url: 'https://youtu.be/rtDvIR7N6d8'
   });
 
   const [loading, setLoading] = useState(true);
@@ -156,6 +157,17 @@ export const AdminSettingsView: React.FC = () => {
                     type="url"
                     value={settings.musicTrack2Url || ''}
                     onChange={(e) => setSettings({ ...settings, musicTrack2Url: e.target.value })}
+                    placeholder="https://youtu.be/..."
+                    className="w-full rounded-lg bg-[#0a0c14] border border-slate-700 px-3 py-2 text-sm text-white focus:border-emerald-500 outline-none"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-medium text-slate-400 mb-1">Music Track 3 URL (YouTube)</label>
+                  <input
+                    type="url"
+                    value={settings.musicTrack3Url || ''}
+                    onChange={(e) => setSettings({ ...settings, musicTrack3Url: e.target.value })}
                     placeholder="https://youtu.be/..."
                     className="w-full rounded-lg bg-[#0a0c14] border border-slate-700 px-3 py-2 text-sm text-white focus:border-emerald-500 outline-none"
                   />
