@@ -27,6 +27,7 @@ import { clearAllUserState,
 import { isDevelopmentMode } from './lib/devMode';
 import { MusicPlayerProvider } from './contexts/MusicPlayerContext';
 import { MusicPlayerButton } from './components/MusicPlayerButton';
+import { MusicErrorBoundary } from './components/MusicErrorBoundary';
 
 const SITE_UNDER_MAINTENANCE = false;
 
@@ -461,7 +462,7 @@ export default function App() {
         initialTab={novaInitialTab}
       />
     </div>
-    {false && <MusicPlayerButton />}
+    {!isAdminPanel && <MusicErrorBoundary><MusicPlayerButton /></MusicErrorBoundary>}
     </MusicPlayerProvider>
   );
 }
