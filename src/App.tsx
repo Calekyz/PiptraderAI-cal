@@ -461,7 +461,7 @@ export default function App() {
         initialTab={novaInitialTab}
       />
     </div>
-    {!isAdminPanel && <MusicPlayerButton />}
+    {false && <MusicPlayerButton />}
     </MusicPlayerProvider>
   );
 }
