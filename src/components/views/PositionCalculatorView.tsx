@@ -279,44 +279,26 @@ export const PositionCalculatorView: React.FC = () => {
     const sl = parseFloat(stopLoss) || 0;
     const tp = parseFloat(takeProfit) || 0;
 
+    const NULL_CALC = {
+      lotSize: 0, riskAmountUsd: 0, rewardAmountUsd: 0, riskRewardRatio: 0,
+      pipValue: 0, slPips: 0, slPriceDiff: 0, units: 0, tpPips: 0,
+      marginRequired: 0, exactLotSize: 0,
+      invalidReason: 'Adjust inputs to see results',
+    } as any;
     if (balance <= 0 || riskPct <= 0 || entry <= 0 || sl <= 0 || entry === sl) {
-      return null;
+      return NULL_CALC;
     }
 
     // Risk amount in currency ($)
-    // Guard: entry, SL, balance must all be real numbers
+    // Guard: entry must be a real number
     if (!entry || entry <= 0) {
       return {
-        lotSize: 0,
-        riskAmountUsd: 0,
-        rewardAmountUsd: 0,
-        riskRewardRatio: 0,
-        pipValue: 0,
-        invalidReason: 'Enter a valid entry price to calculate'
+        lotSize: 0, riskAmountUsd: 0, rewardAmountUsd: 0, riskRewardRatio: 0,
+        pipValue: 0, slPips: 0, slPriceDiff: 0, units: 0, tpPips: 0,
+        marginRequired: 0, exactLotSize: 0,
+        invalidReason: 'Enter a valid entry price to calculate',
       } as any;
     }
-    if (!slPips || slPips <= 0) {
-      return {
-        lotSize: 0,
-        riskAmountUsd: 0,
-        rewardAmountUsd: 0,
-        riskRewardRatio: 0,
-        pipValue: 0,
-        invalidReason: 'Enter a valid stop loss distance in pips'
-      } as any;
-    }
-    if (pipValuePerStandardLot <= 0) {
-      return {
-        lotSize: 0,
-        riskAmountUsd: 0,
-        rewardAmountUsd: 0,
-        riskRewardRatio: 0,
-        pipValue: 0,
-        invalidReason: 'Could not resolve pip value — enter entry price manually'
-      } as any;
-    }
-
-    const riskAmountUsd = (balance * riskPct) / 100;
 
     // Price difference to SL
     const slPriceDiff = Math.abs(entry - sl);
@@ -326,16 +308,36 @@ export const PositionCalculatorView: React.FC = () => {
     // Pip value per 1.0 standard lot
     let pipValuePerStandardLot = 10;
     if (selectedSymbol === 'XAUUSD') {
-      pipValuePerStandardLot = currentInstrument.contractSize * currentInstrument.pipSize; // 100 * 0.01 = $1.00 per pip per lot
+      pipValuePerStandardLot = currentInstrument.contractSize * currentInstrument.pipSize;
     } else if (selectedSymbol === 'US30' || selectedSymbol === 'NAS100' || selectedSymbol === 'BTCUSD' || selectedSymbol === 'ETHUSD') {
-      pipValuePerStandardLot = currentInstrument.contractSize * currentInstrument.pipSize; // 1 * 1.0 = $1.00
+      pipValuePerStandardLot = currentInstrument.contractSize * currentInstrument.pipSize;
     } else if (selectedSymbol === 'EURUSD' || selectedSymbol === 'GBPUSD' || selectedSymbol === 'AUDUSD') {
-      pipValuePerStandardLot = 10; // $10 per pip on 100k contract
+      pipValuePerStandardLot = 10;
     } else if (selectedSymbol === 'USDJPY') {
-      pipValuePerStandardLot = entry > 0 ? (100000 * 0.01) / entry : 0; // ~$6.48
+      pipValuePerStandardLot = entry > 0 ? (100000 * 0.01) / entry : 0;
     } else if (selectedSymbol === 'USDCAD') {
-      pipValuePerStandardLot = entry > 0 ? (100000 * 0.0001) / entry : 0; // ~$7.15
+      pipValuePerStandardLot = entry > 0 ? (100000 * 0.0001) / entry : 0;
     }
+
+    // Guard: derived values must be valid
+    if (!slPips || slPips <= 0) {
+      return {
+        lotSize: 0, riskAmountUsd: 0, rewardAmountUsd: 0, riskRewardRatio: 0,
+        pipValue: 0, slPips: 0, slPriceDiff: 0, units: 0, tpPips: 0,
+        marginRequired: 0, exactLotSize: 0,
+        invalidReason: 'Enter a valid stop loss distance in pips',
+      } as any;
+    }
+    if (pipValuePerStandardLot <= 0) {
+      return {
+        lotSize: 0, riskAmountUsd: 0, rewardAmountUsd: 0, riskRewardRatio: 0,
+        pipValue: 0, slPips: 0, slPriceDiff: 0, units: 0, tpPips: 0,
+        marginRequired: 0, exactLotSize: 0,
+        invalidReason: 'Could not resolve pip value — enter entry price manually',
+      } as any;
+    }
+
+    const riskAmountUsd = (balance * riskPct) / 100;
 
     // Lot size = Risk Amount / (Pips * Pip Value per 1 Lot)
     const exactLotSize = riskAmountUsd / (slPips * pipValuePerStandardLot);
