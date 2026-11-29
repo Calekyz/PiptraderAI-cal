@@ -43,14 +43,15 @@ interface Plan {
   key: string;
   name: string;
   price: number;
+  billing: string;   // e.g. '/ month', '/ 2 months', '/ \u00bd month'
   tagline: string;
   popular?: boolean;
 }
 
 const FALLBACK_PLANS: Plan[] = [
-  { key: 'starter', name: 'Starter', price: 195, tagline: 'For getting started' },
-  { key: 'pro',     name: 'Pro',     price: 349, tagline: 'Most popular', popular: true },
-  { key: 'elite',   name: 'Elite',   price: 599, tagline: 'Unlimited access' },
+  { key: 'starter', name: 'Starter', price: 45,  billing: '/ \u00bd month', tagline: 'For getting started' },
+  { key: 'pro',     name: 'Pro',     price: 95,  billing: '/ month',        tagline: 'Most popular', popular: true },
+  { key: 'elite',   name: 'Elite',   price: 195, billing: '/ 2 months',     tagline: 'Maximum performance' },
 ];
 
 interface Props {
@@ -83,9 +84,10 @@ export const UpgradeWhatsAppCard: React.FC<Props> = ({ user, compact }) => {
           const mapped: Plan[] = prods
             .filter((p: any) => p.usdPrice && p.name)
             .map((p: any, i: number) => ({
-              key: String(p.tier || p.name || '').toLowerCase() || `plan-${i}`,
+              key: String(p.id || p.tier || p.name || `plan-${i}`).toLowerCase(),
               name: String(p.name).replace(/\s*Plan\s*/i, '').trim(),
               price: Number(p.usdPrice),
+              billing: String(p.billing || '/ month'),
               tagline: p.description || (i === 1 ? 'Most popular' : ''),
               popular: i === 1,
             }));
@@ -99,7 +101,7 @@ export const UpgradeWhatsAppCard: React.FC<Props> = ({ user, compact }) => {
 
   const waHref = (() => {
     const lines = [
-      `Hi, I'd like to subscribe to the ${selectedPlan.name} plan ($${selectedPlan.price}/mo).`,
+      `Hi, I'd like to subscribe to the ${selectedPlan.name} plan ($${selectedPlan.price} ${selectedPlan.billing.replace(/^\/\s*/, 'for ')}).`,
       user?.email ? `My email: ${user.email}` : '',
       (user?.firstName || user?.lastName)
         ? `My name: ${[user.firstName, user.lastName].filter(Boolean).join(' ')}`
@@ -182,7 +184,7 @@ export const UpgradeWhatsAppCard: React.FC<Props> = ({ user, compact }) => {
               </div>
               <div className={`text-sm font-extrabold mt-0.5 ${isSel ? 'text-white' : 'text-slate-300'}`}>
                 ${p.price}
-                <span className="text-[9px] font-normal text-slate-500">/mo</span>
+                <span className="text-[9px] font-normal text-slate-500">{p.billing}</span>
               </div>
               {isSel && (
                 <Check className="absolute top-1.5 right-1.5 w-3 h-3 text-emerald-300" />
@@ -267,7 +269,7 @@ export const UpgradeWhatsAppCard: React.FC<Props> = ({ user, compact }) => {
         className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white text-xs font-bold shadow-lg shadow-emerald-500/20 transition-all active:scale-[0.98]"
       >
         <MessageCircle className="w-4 h-4" />
-        Chat on WhatsApp — {selectedPlan.name} (${selectedPlan.price}/mo)
+        Chat on WhatsApp — {selectedPlan.name} (${selectedPlan.price} {selectedPlan.billing})
       </a>
 
       {!compact && (
