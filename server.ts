@@ -374,19 +374,6 @@ const PORT = 3000;
 
 app.use(express.json({ limit: '10mb' }));
 app.use(sqlRouter);
-app.get('/api/public/platform-status', (req, res) => {
-  try {
-    const s = db.getAdminSettings();
-    res.json({
-      maintenanceMode: !!s.maintenanceMode,
-      platformName: s.platformName || 'PipTraderAI',
-      allowNewRegistrations: s.allowNewRegistrations !== false,
-    });
-  } catch {
-    res.json({ maintenanceMode: false, platformName: 'PipTraderAI', allowNewRegistrations: true });
-  }
-});
-
 app.get('/api/public/music', (req, res) => {
   try {
     const cfg = db.getAdminSettings();

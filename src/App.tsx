@@ -29,16 +29,7 @@ import { MusicPlayerProvider } from './contexts/MusicPlayerContext';
 import { MusicPlayerButton } from './components/MusicPlayerButton';
 import { MusicErrorBoundary } from './components/MusicErrorBoundary';
 
-const [maintenanceMode, setMaintenanceMode] = useState<boolean>(false);
-
-useEffect(() => {
-  let cancelled = false;
-  fetch('/api/public/platform-status')
-    .then(r => r.json())
-    .then(d => { if (!cancelled) setMaintenanceMode(!!d?.maintenanceMode); })
-    .catch(() => {});
-  return () => { cancelled = true; };
-}, []);
+const SITE_UNDER_MAINTENANCE = false;
 
 export default function App() {
   const [isNovaOpen, setIsNovaOpen] = useState(false);
@@ -345,7 +336,7 @@ export default function App() {
     }
   };
 
-  if (maintenanceMode && !isAdminPanel && !isDevelopmentMode()) {
+  if (SITE_UNDER_MAINTENANCE && !isAdminPanel && !isDevelopmentMode()) {
     return <MaintenancePage />;
   }
 
