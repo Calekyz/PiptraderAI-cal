@@ -23,7 +23,7 @@ import {
 // ENTITY INTERFACES
 // ============================================================================
 
-export type PlanTier = 'Pending' | 'Starter' | 'Pro' | 'Elite';
+export type PlanTier = 'Pending' | 'Starter' | 'Pro' | 'Elite' | 'Platinum';
 
 export interface UserLoginHistoryRecord {
   ip: string;
