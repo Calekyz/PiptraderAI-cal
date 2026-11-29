@@ -55,7 +55,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onSetAppTheme
 }) => {
   // Plan access helper
-  const planOrder: Record<string, number> = { Pending: 0, Starter: 1, Pro: 2, Elite: 3 };
+  const planOrder: Record<string, number> = { Pending: 0, Starter: 1, Pro: 2, Elite: 3, Platinum: 4 };
   const userLevel = planOrder[user?.plan || 'Pending'] ?? 0;
   const hasElite = userLevel >= 3;
 

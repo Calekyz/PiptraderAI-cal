@@ -660,6 +660,7 @@ export function completePaymentAndSyncUser(
       if (prodId === 'starter') updatedPlan = 'Starter';
       else if (prodId === 'pro') updatedPlan = 'Pro';
       else if (prodId === 'elite') updatedPlan = 'Elite';
+      else if (prodId === 'platinum') updatedPlan = 'Platinum';
 
       db.updateUser(user.id, {
         balance: newBalance,
@@ -1235,6 +1236,7 @@ app.post('/api/payments/admin/verify', (req, res) => {
           let assignedPlan: PlanTier = 'Starter';
           if (payment.productId === 'pro') assignedPlan = 'Pro';
           else if (payment.productId === 'elite') assignedPlan = 'Elite';
+          else if (payment.productId === 'platinum') assignedPlan = 'Platinum';
           else if (payment.productId === 'starter') assignedPlan = 'Starter';
 
           // Duration per plan (days)
@@ -1242,6 +1244,7 @@ app.post('/api/payments/admin/verify', (req, res) => {
             Starter: 15,
             Pro: 30,
             Elite: 60,
+            Platinum: 90,
           };
           const days = DURATION_DAYS[assignedPlan] || 30;
           const start = new Date();
@@ -4581,7 +4584,7 @@ app.get('/api/admin/stats', (req, res) => {
       .reduce((sum, p) => sum + (p.usdPrice || 0), 0);
 
     // Plan revenue (value of active subscriptions)
-    const PLAN_PRICES: Record<string, number> = { Starter: 45, Pro: 95, Elite: 195 };
+    const PLAN_PRICES: Record<string, number> = { Starter: 45, Pro: 95, Elite: 195, Platinum: 399 };
     const planRevenue = users
       .filter(u => u.status !== 'SUSPENDED')
       .reduce((sum, u) => sum + (PLAN_PRICES[u.plan] || 0), 0);
@@ -6952,6 +6955,7 @@ app.post('/api/referral/withdraw', (req, res) => {
       Starter: { price: 45, days: 15 },
       Pro: { price: 95, days: 30 },
       Elite: { price: 195, days: 60 },
+      Platinum: { price: 399, days: 90 },
     };
 
     const currentPlan = user.plan;

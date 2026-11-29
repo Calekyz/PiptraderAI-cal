@@ -5,7 +5,7 @@
 // Plan names: 'Pending' | 'Starter' | 'Pro' | 'Elite'
 // ============================================================================
 
-export type PlanTier = 'Pending' | 'Starter' | 'Pro' | 'Elite';
+export type PlanTier = 'Pending' | 'Starter' | 'Pro' | 'Elite' | 'Platinum';
 
 export interface PlanFeatures {
   // Core
@@ -81,6 +81,19 @@ const PLAN_FEATURES: Record<PlanTier, PlanFeatures> = {
     prioritySupport: true,
     dedicatedDesk: true,
   },
+  Platinum: {
+    chartAnalysis: true,
+    pulseSignals: 'unlimited',
+    newsAnalysis: true,
+    autoTrading: true,
+    propPass: true,
+    promptTrading: true,
+    mt5Connection: true,
+    cloudBots: true,
+    customSetups: 'unlimited',
+    prioritySupport: true,
+    dedicatedDesk: true,
+  },
 };
 
 /** Get all features for a plan */
@@ -91,7 +104,7 @@ export function getPlanFeatures(plan?: string | null): PlanFeatures {
 
 /** Is this a paid plan? */
 export function isPaidPlan(plan?: string | null): boolean {
-  return plan === 'Starter' || plan === 'Pro' || plan === 'Elite';
+  return plan === 'Starter' || plan === 'Pro' || plan === 'Elite' || plan === 'Platinum';
 }
 
 /** Does this user have access to a named feature? */

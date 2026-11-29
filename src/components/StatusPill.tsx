@@ -43,7 +43,7 @@ export const StatusPill: React.FC<Props> = ({
     }
   }
 
-  const planIsPaid = plan === 'Starter' || plan === 'Pro' || plan === 'Elite';
+  const planIsPaid = plan === 'Starter' || plan === 'Pro' || plan === 'Elite' || plan === 'Platinum';
 
   // Pulse the pill when credits are low or plan expires soon
   const creditsLow = credits > 0 && credits <= 10;

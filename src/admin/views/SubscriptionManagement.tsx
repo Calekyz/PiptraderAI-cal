@@ -342,6 +342,7 @@ export const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({
                   <option value="Starter">Starter Plan ($45 / ½ month)</option>
                   <option value="Pro">Pro Tier ($95 / month)</option>
                   <option value="Elite">Elite Plan ($195 / 2 months)</option>
+                  <option value="Platinum">Platinum Plan ($399 / 3 months)</option>
                 </select>
               </div>
 

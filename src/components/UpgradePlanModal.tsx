@@ -15,6 +15,7 @@ const PLANS = [
   { id: 'starter', name: 'Starter', priceUsd: 45, tagline: 'For getting started' },
   { id: 'pro', name: 'Pro', priceUsd: 95, tagline: 'Most popular' },
   { id: 'elite', name: 'Elite', priceUsd: 195, tagline: 'Maximum performance' },
+  { id: 'platinum', name: 'Platinum', priceUsd: 399, tagline: 'Institutional grade' },
 ];
 
 export const UpgradePlanModal: React.FC<UpgradePlanModalProps> = ({

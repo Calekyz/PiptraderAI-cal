@@ -33,7 +33,7 @@ export const QuickAccessTools: React.FC<QuickAccessToolsProps> = ({
   onOpenUpgrade 
 }) => {
   // Helper: does the user's plan give access to a required tier?
-  const planOrder: Record<string, number> = { Pending: 0, Starter: 1, Pro: 2, Elite: 3 };
+  const planOrder: Record<string, number> = { Pending: 0, Starter: 1, Pro: 2, Elite: 3, Platinum: 4 };
   const userLevel = planOrder[user?.plan || 'Pending'] ?? 0;
   const canAccess = (requiredTier: 'Starter' | 'Pro' | 'Elite') => {
     return userLevel >= (planOrder[requiredTier] ?? 0);

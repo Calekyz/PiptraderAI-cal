@@ -1,4 +1,4 @@
-export type PlanTier = 'Pending' | 'Starter' | 'Pro' | 'Elite';
+export type PlanTier = 'Pending' | 'Starter' | 'Pro' | 'Elite' | 'Platinum';
 
 export interface UserProfile {
   id?: string;

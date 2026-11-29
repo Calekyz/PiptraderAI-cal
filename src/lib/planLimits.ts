@@ -5,7 +5,7 @@
 // Chart uploads, pulse signals, custom setups are PER-DAY, per user.
 // ============================================================================
 
-export type PlanTier = 'Pending' | 'Starter' | 'Pro' | 'Elite';
+export type PlanTier = 'Pending' | 'Starter' | 'Pro' | 'Elite' | 'Platinum';
 
 export interface PlanLimits {
   chartUploadsPerDay: number;
@@ -59,6 +59,18 @@ export const PLAN_LIMITS: Record<PlanTier, PlanLimits> = {
     promptTrading: true,
   },
   Elite: {
+    chartUploadsPerDay: Number.POSITIVE_INFINITY,
+    pulseSignalsPerDay: Number.POSITIVE_INFINITY,
+    customSetupsPerDay: Number.POSITIVE_INFINITY,
+    signalOfTheDay: true,
+    mt5Connection: true,
+    autoTrading: true,
+    propPass: true,
+    cloudBots: true,
+    voiceInteraction: true,
+    promptTrading: true,
+  },
+  Platinum: {
     chartUploadsPerDay: Number.POSITIVE_INFINITY,
     pulseSignalsPerDay: Number.POSITIVE_INFINITY,
     customSetupsPerDay: Number.POSITIVE_INFINITY,
