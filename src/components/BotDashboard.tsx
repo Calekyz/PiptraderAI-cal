@@ -878,6 +878,9 @@ export const BotDashboard: React.FC<BotDashboardProps> = ({
                 onOpenSubscription={() => setActiveTab('subscription')}
               />
 
+              {/* Music player slot — MusicPlayerButton portals here when present */}
+              <div id="music-header-slot" className="relative" />
+
               {/* Notification Bell Button */}
               <div className="relative">
                 <button
