@@ -29,19 +29,7 @@ import { MusicPlayerProvider } from './contexts/MusicPlayerContext';
 import { MusicPlayerButton } from './components/MusicPlayerButton';
 import { MusicErrorBoundary } from './components/MusicErrorBoundary';
 
-const [maintenanceMode, setMaintenanceMode] = useState<boolean>(false);
-
-useEffect(() => {
-  // Fetch platform status once on mount. Non-blocking: initial state is false,
-  // so the app always renders. If the fetch fails, maintenance stays OFF.
-  // cache: 'no-store' avoids stale HTML/bundle mismatch during deploys.
-  let cancelled = false;
-  fetch('/api/public/platform-status', { cache: 'no-store' })
-    .then(r => r.json())
-    .then(d => { if (!cancelled) setMaintenanceMode(!!d?.maintenanceMode); })
-    .catch(() => { /* fail-open: leave maintenance OFF */ });
-  return () => { cancelled = true; };
-}, []);
+const SITE_UNDER_MAINTENANCE = false;
 
 export default function App() {
   const [isNovaOpen, setIsNovaOpen] = useState(false);
@@ -348,7 +336,7 @@ export default function App() {
     }
   };
 
-  if (maintenanceMode && !isAdminPanel && !isDevelopmentMode()) {
+  if (SITE_UNDER_MAINTENANCE && !isAdminPanel && !isDevelopmentMode()) {
     return <MaintenancePage />;
   }
 
