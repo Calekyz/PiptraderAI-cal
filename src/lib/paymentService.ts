@@ -139,29 +139,41 @@ const DEFAULT_PRODUCTS: ProductPlanInfo[] = [
   },
   {
     id: 'platinum',
-    name: 'Platinum',
-    usdPrice: 399,
+    name: 'Elite',
+    usdPrice: 349,
     exchangeRate: 129,
-    kesAmount: 51471,
-    formattedKes: '51,471',
-    billing: '/ 3 months',
+    kesAmount: 45021,
+    formattedKes: '45,021',
+    billing: '/ 6 months',
     subtitle: 'Institutional grade trading',
     badge: 'INSTITUTIONAL',
     highlighted: false,
     features: [
-      'Everything in Elite, plus:',
-      'PropPass (all prop firm challenges)',
-      'Prompt Trading UI (unlimited)',
-      'Dedicated Cloud MT5 Hosting',
-      'Dedicated Copy Trading Pool',
-      'Dedicated Nova AI Bot Engine',
+      'All Elite Plan Features',
+      'Dedicated Nova AI Bot Engine (Nova)',
       'Institutional Liquidity Heatmaps',
       'High-Frequency News Execution',
-      'Direct 1-on-1 Trading Desk Access',
-      'VIP Mastermind Access'
+      'Direct 1-on-1 Trading Desk Access'
     ]
   },
-}
+  {
+    id: 'ultimate',
+    name: 'Elite Lifetime',
+    usdPrice: 599,
+    exchangeRate: 129,
+    kesAmount: 77271,
+    formattedKes: '77,271',
+    billing: 'one-time',
+    subtitle: 'Unlimited lifetime access',
+    badge: 'LIFETIME ACCESS',
+    highlighted: false,
+    features: [
+      'Lifetime Access to all future updates',
+      'Unlimited Cloud Bots & VPS',
+      'Institutional AI Alpha Models',
+      'VIP Mastermind Access'
+    ]
+  }
 ];
 
 export async function fetchPaymentConfig(): Promise<PaymentConfig> {
