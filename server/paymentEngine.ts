@@ -98,7 +98,7 @@ export const PRODUCTS_CATALOGUE: Record<string, ProductPlan> = {
     id: 'elite',
     name: 'Elite',
     usdPrice: 195,
-    billing: '/ 3 months',
+    billing: '/ 2 months',
     subtitle: 'Maximum performance',
     badge: 'MAX PERFORMANCE',
     highlighted: false,
@@ -118,6 +118,28 @@ export const PRODUCTS_CATALOGUE: Record<string, ProductPlan> = {
       '24/7 Bot Monitoring & Alerts',
       'Priority AI processing',
       'White-glove support'
+    ]
+  },
+  platinum: {
+    id: 'platinum',
+    name: 'Platinum',
+    usdPrice: 399,
+    billing: '/ 3 months',
+    subtitle: 'Institutional grade trading',
+    badge: 'INSTITUTIONAL',
+    highlighted: false,
+    color: 'from-fuchsia-600 to-pink-600',
+    features: [
+      'Everything in Elite, plus:',
+      'PropPass (all prop firm challenges)',
+      'Prompt Trading UI (unlimited)',
+      'Dedicated Cloud MT5 Hosting',
+      'Dedicated Copy Trading Pool',
+      'Dedicated Nova AI Bot Engine',
+      'Institutional Liquidity Heatmaps',
+      'High-Frequency Trade Execution',
+      'Direct 1-on-1 Trading Desk Access',
+      'VIP Mastermind Access'
     ]
   }
 };
