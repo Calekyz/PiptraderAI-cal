@@ -1241,7 +1241,7 @@ app.post('/api/payments/admin/verify', (req, res) => {
           const DURATION_DAYS: Record<string, number> = {
             Starter: 15,
             Pro: 30,
-            Elite: 90,
+            Elite: 60,
           };
           const days = DURATION_DAYS[assignedPlan] || 30;
           const start = new Date();
@@ -6951,7 +6951,7 @@ app.post('/api/referral/withdraw', (req, res) => {
     const PLAN_PRICING: Record<string, { price: number; days: number }> = {
       Starter: { price: 45, days: 15 },
       Pro: { price: 95, days: 30 },
-      Elite: { price: 195, days: 90 },
+      Elite: { price: 130, days: 60 },
     };
 
     const currentPlan = user.plan;

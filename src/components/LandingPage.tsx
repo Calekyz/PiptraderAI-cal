@@ -556,7 +556,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div className="text-base font-bold text-white">Elite</div>
               <div className="text-xs text-amber-300 mt-0.5">Maximum performance</div>
               <div className="text-3xl font-extrabold font-mono text-white mt-4">
-                $195 <span className="text-xs text-gray-400 font-sans font-normal">/ 3 months</span>
+                $1 <span className="text-xs text-gray-400 font-sans font-normal">/ 2 months</span>
               </div>
 
               <div className="mt-6 pt-4 border-t border-[#1b1f30] space-y-2 text-xs text-gray-300">

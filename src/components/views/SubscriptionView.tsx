@@ -308,7 +308,7 @@ export const SubscriptionView: React.FC<SubscriptionViewProps> = ({
               <div className="text-[11px] text-amber-300">Maximum performance</div>
               <div className="mt-2">
                 <span className="text-2xl font-extrabold font-mono text-white">$195</span>
-                <span className="text-xs text-gray-400 font-mono"> / 3 months</span>
+                <span className="text-xs text-gray-400 font-mono"> / 2 months</span>
                 <div className="text-[11px] font-mono text-amber-300 mt-0.5">≈ KES 25,155</div>
               </div>
               <ul className="text-xs text-gray-300 space-y-1.5 pt-3 border-t border-[#181b2a] mt-3">

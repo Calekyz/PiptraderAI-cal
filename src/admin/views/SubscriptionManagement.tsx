@@ -122,7 +122,7 @@ export const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({
       id: 'Elite',
       title: 'Elite Institutional',
       price: '$195.00',
-      duration: '/3 months',
+      duration: '/2 months',
       features: 'Unlimited Bots, 10,000 Credits, Zero-Latency',
       count: stats?.planBreakdown?.Elite || 0,
       color: 'border-amber-500/30 bg-amber-500/5'

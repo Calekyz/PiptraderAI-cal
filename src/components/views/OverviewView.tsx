@@ -1119,7 +1119,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               <div className="text-sm font-bold text-[#0f172a] dark:text-white">Elite</div>
               <div className="text-[11px] text-amber-700 dark:text-amber-400 font-medium">Maximum performance</div>
               <div className="text-2xl font-extrabold font-mono text-[#0f172a] dark:text-white mt-2">
-                $195 <span className="text-xs text-[#64748b] dark:text-slate-400 font-sans font-normal">/ 3 months</span>
+                $1 <span className="text-xs text-[#64748b] dark:text-slate-400 font-sans font-normal">/ 2 months</span>
               </div>
 
               <div className="mt-4 pt-3 border-t border-[#e5e7eb] dark:border-[#1e2338] space-y-1.5 text-xs text-[#334155] dark:text-slate-300">
