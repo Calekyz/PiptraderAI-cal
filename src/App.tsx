@@ -29,21 +29,7 @@ import { MusicPlayerProvider } from './contexts/MusicPlayerContext';
 import { MusicPlayerButton } from './components/MusicPlayerButton';
 import { MusicErrorBoundary } from './components/MusicErrorBoundary';
 
-const [maintenanceMode, setMaintenanceMode] = useState<boolean>(false);
-
-// Fail-open: initial state is `false`, so the app always renders immediately.
-// Non-blocking fetch with 3s timeout. Any error/timeout = maintenance stays OFF.
-useEffect(() => {
-  let cancelled = false;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 3000);
-  fetch('/api/public/platform-status', { cache: 'no-store', signal: controller.signal })
-    .then(r => r.json())
-    .then(d => { if (!cancelled) setMaintenanceMode(!!d?.maintenanceMode); })
-    .catch(() => { /* fail-open: leave maintenance OFF */ })
-    .finally(() => clearTimeout(timeout));
-  return () => { cancelled = true; clearTimeout(timeout); controller.abort(); };
-}, []);
+const SITE_UNDER_MAINTENANCE = false;
 
 export default function App() {
   const [isNovaOpen, setIsNovaOpen] = useState(false);
@@ -350,7 +336,7 @@ export default function App() {
     }
   };
 
-  if (maintenanceMode && !isAdminPanel && !isDevelopmentMode()) {
+  if (SITE_UNDER_MAINTENANCE && !isAdminPanel && !isDevelopmentMode()) {
     return <MaintenancePage />;
   }
 
