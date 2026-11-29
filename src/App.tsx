@@ -36,7 +36,7 @@ useEffect(() => {
   // so the app always renders. If the fetch fails, maintenance stays OFF.
   // cache: 'no-store' avoids stale HTML/bundle mismatch during deploys.
   let cancelled = false;
-  fetch('/api/public/platform-status?_t=' + Date.now(), { cache: 'no-store' })
+  fetch('/api/public/platform-status', { cache: 'no-store' })
     .then(r => r.json())
     .then(d => { if (!cancelled) setMaintenanceMode(!!d?.maintenanceMode); })
     .catch(() => { /* fail-open: leave maintenance OFF */ });

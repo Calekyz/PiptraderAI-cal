@@ -173,30 +173,5 @@
         });
       }
     </script>
-    <script id="pipnex-sw-nuke">
-    // Unregister stale service workers + purge caches from previous deploys.
-    // Prevents "stuck loading" from cached HTML pointing to dead JS chunks.
-    (function() {
-      try {
-        if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.getRegistrations().then(function(regs) {
-            regs.forEach(function(r) { try { r.unregister(); } catch(e){} });
-          });
-        }
-        if ('caches' in window) {
-          caches.keys().then(function(keys) {
-            keys.forEach(function(k) { try { caches.delete(k); } catch(e){} });
-          });
-        }
-      } catch(e) {}
-      // Watchdog: if #root empty after 6s, show reset screen
-      setTimeout(function() {
-        var root = document.getElementById('root');
-        if (root && root.children.length === 0) {
-          root.innerHTML = '<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#07080d;color:#f8fafc;font-family:system-ui,sans-serif;padding:24px;text-align:center"><div style="font-size:32px;font-weight:800;margin-bottom:8px">PipTraderAI</div><div style="color:#94a3b8;margin-bottom:24px">Loading is taking longer than usual.</div><button onclick="try{localStorage.clear();sessionStorage.clear();if(\'caches\' in window){caches.keys().then(function(k){k.forEach(function(c){caches.delete(c)})})}}catch(e){};location.href=location.origin+\'?r=\'+Date.now()" style="padding:12px 28px;background:#7c3aed;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer">Reset &amp; Reload</button></div>';
-        }
-      }, 6000);
-    })();
-  </script>
-</body>
+  </body>
 </html>
