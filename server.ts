@@ -381,12 +381,18 @@ app.get('/api/public/music', (req, res) => {
       track1Url: cfg.musicTrack1Url || 'https://youtu.be/1ZYbU82GVz4',
       track2Url: cfg.musicTrack2Url || 'https://youtu.be/4m56SLWoogk',
       track3Url: cfg.musicTrack3Url || 'https://youtu.be/rtDvIR7N6d8',
+      track4Url: 'https://youtu.be/1Y6GcQVVO9o',
+      track5Url: 'https://youtu.be/pqK4MPe8gso',
+      track6Url: 'https://youtu.be/yaie5Uia4k8',
     });
   } catch {
     res.json({
       track1Url: 'https://youtu.be/1ZYbU82GVz4',
       track2Url: 'https://youtu.be/4m56SLWoogk',
       track3Url: 'https://youtu.be/rtDvIR7N6d8',
+      track4Url: 'https://youtu.be/1Y6GcQVVO9o',
+      track5Url: 'https://youtu.be/pqK4MPe8gso',
+      track6Url: 'https://youtu.be/yaie5Uia4k8',
     });
   }
 });

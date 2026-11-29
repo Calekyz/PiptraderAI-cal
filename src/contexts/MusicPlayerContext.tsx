@@ -24,6 +24,9 @@ const DEFAULT_TRACKS: PlaylistItem[] = [
   { videoId: '1ZYbU82GVz4' },
   { videoId: '4m56SLWoogk' },
   { videoId: 'rtDvIR7N6d8' },
+  { videoId: '1Y6GcQVVO9o' },
+  { videoId: 'pqK4MPe8gso' },
+  { videoId: 'yaie5Uia4k8' },
 ];
 
 export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -39,7 +42,7 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
     fetch('/api/public/music')
       .then((r) => r.json())
       .then((d) => {
-        const urls: string[] = [d.track1Url, d.track2Url, d.track3Url].filter(Boolean);
+        const urls: string[] = [d.track1Url, d.track2Url, d.track3Url, d.track4Url, d.track5Url, d.track6Url].filter(Boolean);
         if (urls.length) {
           setTracks(urls.map((u) => ({ videoId: extractVideoId(u) })));
         }
