@@ -307,7 +307,7 @@ export const SubscriptionView: React.FC<SubscriptionViewProps> = ({
               <div className="text-sm font-bold text-white">Elite</div>
               <div className="text-[11px] text-amber-300">Maximum performance</div>
               <div className="mt-2">
-                <span className="text-2xl font-extrabold font-mono text-white">$130</span>
+                <span className="text-2xl font-extrabold font-mono text-white">$195</span>
                 <span className="text-xs text-gray-400 font-mono"> / 2 months</span>
                 <div className="text-[11px] font-mono text-amber-300 mt-0.5">≈ KES 25,155</div>
               </div>
@@ -323,7 +323,7 @@ export const SubscriptionView: React.FC<SubscriptionViewProps> = ({
               onClick={() => onOpenUpgrade?.('elite')}
               className="w-full py-2.5 rounded-xl bg-[#141624] hover:bg-[#1a1e32] border border-[#23273c] text-xs font-semibold text-white transition-all cursor-pointer mt-3"
             >
-              Select Elite ($130)
+              Select Elite ($195)
             </button>
           </div>
         </div>

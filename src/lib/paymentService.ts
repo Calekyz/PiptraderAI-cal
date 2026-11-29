@@ -111,10 +111,10 @@ const DEFAULT_PRODUCTS: ProductPlanInfo[] = [
   {
     id: 'elite',
     name: 'Elite',
-    usdPrice: 130,
+    usdPrice: 195,
     exchangeRate: 129,
-    kesAmount: 16770,
-    formattedKes: '16,770',
+    kesAmount: 25155,
+    formattedKes: '25,155',
     billing: '/ 2 months',
     subtitle: 'Maximum performance',
     badge: 'MAX PERFORMANCE',

@@ -6951,7 +6951,7 @@ app.post('/api/referral/withdraw', (req, res) => {
     const PLAN_PRICING: Record<string, { price: number; days: number }> = {
       Starter: { price: 45, days: 15 },
       Pro: { price: 95, days: 30 },
-      Elite: { price: 130, days: 60 },
+      Elite: { price: 195, days: 60 },
     };
 
     const currentPlan = user.plan;
