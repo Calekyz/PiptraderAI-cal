@@ -556,7 +556,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div className="text-base font-bold text-white">Elite</div>
               <div className="text-xs text-amber-300 mt-0.5">Maximum performance</div>
               <div className="text-3xl font-extrabold font-mono text-white mt-4">
-                $1 <span className="text-xs text-gray-400 font-sans font-normal">/ 2 months</span>
+                $130 <span className="text-xs text-gray-400 font-sans font-normal">/ 2 months</span>
               </div>
 
               <div className="mt-6 pt-4 border-t border-[#1b1f30] space-y-2 text-xs text-gray-300">
@@ -581,7 +581,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               onClick={() => onOpenUpgrade ? onOpenUpgrade('Elite') : onStartTrading()}
               className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-xs font-bold text-white transition-all shadow-md cursor-pointer"
             >
-              Get Elite ($195)
+              Get Elite ($130)
             </button>
           </div>
 

@@ -121,7 +121,7 @@ export const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({
     {
       id: 'Elite',
       title: 'Elite Institutional',
-      price: '$195.00',
+      price: '$130.00',
       duration: '/2 months',
       features: 'Unlimited Bots, 10,000 Credits, Zero-Latency',
       count: stats?.planBreakdown?.Elite || 0,
@@ -341,7 +341,7 @@ export const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({
                   <option value="Pending">Pending (No Access)</option>
                   <option value="Starter">Starter Plan ($45 / ½ month)</option>
                   <option value="Pro">Pro Tier ($95 / month)</option>
-                  <option value="Elite">Elite Plan ($195 / 3 months)</option>
+                  <option value="Elite">Elite Plan ($130 / 2 months)</option>
                 </select>
               </div>
 
