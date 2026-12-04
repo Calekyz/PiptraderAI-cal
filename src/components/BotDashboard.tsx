@@ -854,8 +854,9 @@ export const BotDashboard: React.FC<BotDashboardProps> = ({
               {/* Brand Logo & Current Section */}
               <div className="flex items-center gap-2.5">
                 <div className="hidden sm:flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-[#f0edfe] dark:bg-[#18152e] border border-purple-200 dark:border-purple-500/30 flex items-center justify-center text-[#5b3fe4] dark:text-purple-400 shadow-xs">
+                  <div className="relative w-7 h-7 rounded-lg bg-[#f0edfe] dark:bg-[#18152e] border border-purple-200 dark:border-purple-500/30 flex items-center justify-center text-[#5b3fe4] dark:text-purple-400 shadow-xs">
                     <Sparkles className="w-3.5 h-3.5" />
+                    <span className="absolute -top-2 -right-1.5 text-[11px] select-none pointer-events-none rotate-12" aria-hidden="true">🎅</span>
                   </div>
                   <span className="text-sm font-black text-[#0f172a] dark:text-white font-mono">PipTraderAI</span>
                   <span className="text-gray-300 dark:text-gray-600 font-light">/</span>

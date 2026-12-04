@@ -108,8 +108,9 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         {/* Brand Header */}
         <div className="p-4 border-b border-[#1e233d] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500 via-indigo-600 to-cyan-500 flex items-center justify-center shadow-md shadow-purple-600/20">
+            <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500 via-indigo-600 to-cyan-500 flex items-center justify-center shadow-md shadow-purple-600/20">
               <Sparkles className="w-4 h-4 text-white" />
+              <span className="absolute -top-2 -right-1.5 text-[12px] select-none pointer-events-none rotate-12" aria-hidden="true">🎅</span>
             </div>
             <div>
               <div className="flex items-center gap-1.5">
