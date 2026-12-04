@@ -29,6 +29,7 @@ import {
   Mail,
   Phone
 } from 'lucide-react';
+import { Snowfall } from './Snowfall';
 
 import { UserProfile } from '../types';
 import { UpgradeWhatsAppCard } from './UpgradeWhatsAppCard';
@@ -66,6 +67,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
   return (
     <div className="min-h-screen bg-[#05060b] text-gray-100 font-sans selection:bg-indigo-500/30 selection:text-indigo-200 overflow-x-hidden relative flex flex-col">
+      <Snowfall />
       
       {/* 1. TOP TELEGRAM BANNER (Requested in 3rd Screenshot) */}
       {showTelegramBanner && (
@@ -304,7 +306,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       >
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-950/60 border border-purple-500/30 text-purple-300 text-xs font-mono font-bold">
-            <Sparkles className="w-3.5 h-3.5" />
+            <span className="relative inline-block"><Sparkles className="w-3.5 h-3.5" /><span className="absolute -top-2 -right-1.5 text-[11px] select-none pointer-events-none rotate-12" aria-hidden="true">🎅</span></span>
             <span>Workflow</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
@@ -340,7 +342,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <span className="text-xs font-mono font-bold text-white bg-purple-600 px-3 py-1 rounded-xl shadow-md">
                 02
               </span>
-              <Sparkles className="w-5 h-5 text-purple-400" />
+              <span className="relative inline-block"><Sparkles className="w-5 h-5 text-purple-400" /><span className="absolute -top-2 -right-1.5 text-[11px] select-none pointer-events-none rotate-12" aria-hidden="true">🎅</span></span>
             </div>
             <div>
               <h3 className="text-lg font-bold text-white tracking-tight">Ask Nova AI</h3>
@@ -393,7 +395,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           {/* Feature 1 */}
           <div className="p-6 rounded-3xl bg-[#090a14] border border-[#181b2e] hover:border-purple-500/40 transition-all space-y-3">
             <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
-              <Sparkles className="w-5 h-5" />
+              <span className="relative inline-block"><Sparkles className="w-5 h-5" /><span className="absolute -top-2 -right-1.5 text-[11px] select-none pointer-events-none rotate-12" aria-hidden="true">🎅</span></span>
             </div>
             <h3 className="text-base font-bold text-white">AI Chart Analysis</h3>
             <p className="text-xs text-gray-400 leading-relaxed">
