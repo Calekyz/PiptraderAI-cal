@@ -36,6 +36,7 @@ import {
   Upload,
   Clock,
 } from 'lucide-react';
+import { Snowfall } from './Snowfall';
 import { UserProfile, MacroEvent, TrialStatusResponse } from '../types';
 import { ForexTicker } from './ForexTicker';
 import { ThemeToggle } from './ThemeToggle';
@@ -537,6 +538,7 @@ export const BotDashboard: React.FC<BotDashboardProps> = ({
 
   return (
     <div className="min-h-screen bg-[#f8f9fc] dark:bg-[#07080d] text-[#0f172a] dark:text-[#f8fafc] flex font-sans selection:bg-purple-500/20 selection:text-purple-700 relative transition-colors duration-200">
+      <Snowfall />
       <div className="liquid-glass-body-glow" aria-hidden="true" />
       {/* Main Container Layout with Fixed Desktop Sidebar */}
       <div className="flex-1 flex min-w-0 relative bg-[#f8f9fc] dark:bg-[#07080d]">
@@ -858,7 +860,7 @@ export const BotDashboard: React.FC<BotDashboardProps> = ({
                     <Sparkles className="w-3.5 h-3.5" />
                     <span className="absolute -top-2 -right-1.5 text-[11px] select-none pointer-events-none rotate-12" aria-hidden="true">🎅</span>
                   </div>
-                  <span className="text-sm font-black text-[#0f172a] dark:text-white font-mono">PipTraderAI</span>
+                  <span className="text-sm font-black text-[#0f172a] dark:text-white font-mono">PipTraderAI <span className="text-[10px] text-cyan-300/80 align-super">❄</span></span>
                   <span className="text-gray-300 dark:text-gray-600 font-light">/</span>
                 </div>
                 <span className="font-bold text-[#0f172a] dark:text-white text-xs sm:text-sm uppercase tracking-wider font-mono">
@@ -871,6 +873,11 @@ export const BotDashboard: React.FC<BotDashboardProps> = ({
             <div className="flex items-center gap-2 sm:gap-3">
               
               {/* Account status pill — replaces theme toggle */}
+              {/* 🎄 Holiday pill */}
+              <span className="hidden md:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-red-500/10 via-green-500/10 to-red-500/10 border border-red-500/30 text-[10px] font-bold text-red-300 tracking-wide">
+                🎄 Happy Holidays 🎁
+              </span>
+
               <StatusPill
                 credits={displayedCredits}
                 plan={(user as any)?.plan || 'Pending'}
