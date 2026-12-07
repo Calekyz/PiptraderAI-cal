@@ -67,8 +67,15 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           seen.add(id);
           return true;
         });
-        console.log('[OverviewView] FF events loaded:', { thisWeek: a.length, nextWeek: b.length, merged: merged.length });
-        setMacroEvents(merged);
+        const nowTs = Date.now();
+        const FIVE_MIN_MS = 5 * 60 * 1000;
+        const futureOnly = merged.filter((ev: any) => {
+          const ts = Number(ev?.timestamp || 0);
+          if (!ts) return false;
+          return ts > nowTs - FIVE_MIN_MS;
+        });
+        console.log('[OverviewView] FF events loaded:', { thisWeek: a.length, nextWeek: b.length, merged: merged.length, futureOnly: futureOnly.length });
+        setMacroEvents(futureOnly);
       })
       .catch(() => { /* silent — modal just shows empty state */ });
     return () => { cancelled = true; };
@@ -1271,7 +1278,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
       <NewsEventSignalModal
         isOpen={isNewsSignalModalOpen}
         onClose={() => setIsNewsSignalModalOpen(false)}
-        events={macroEvents || []}
+        events={(macroEvents || []).filter((ev: any) => {
+          const ts = Number(ev?.timestamp || 0);
+          if (!ts) return false;
+          return ts > Date.now() - 5 * 60 * 1000;
+        })}
       />
 
     </div>
