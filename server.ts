@@ -262,7 +262,8 @@ NOTE: <one short sentence why>`;
     // ── Inversion layer for news signals (shadow/logs, live/flips) ──
     const _origDir = direction;
     const _inv = invertEngineSignal({ direction, source: 'news' } as any);
-    if (_inv.direction !== _origDir) {
+    const _wasInverted = _inv.direction !== _origDir;
+    if (_wasInverted) {
       direction = _inv.direction as 'BUY' | 'SELL' | 'WAIT';
       reasoning = `⚡ Signal inverted by system. ${reasoning}`;
     }
@@ -283,6 +284,8 @@ NOTE: <one short sentence why>`;
         direction,
         confidence: Math.round(confidence),
         reasoning,
+        isInverted: _wasInverted,
+        originalDirection: _wasInverted ? _origDir : direction,
         usdScore,
         aiAgreed,
         aiNote: aiNote || null,

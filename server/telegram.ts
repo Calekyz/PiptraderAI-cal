@@ -131,8 +131,14 @@ function esc(s: any): string {
 function buildMessage(sig: TelegramSignalInput): string {
   const emoji = sig.direction === 'BUY' ? '🟢' : '🔴';
   const arrow = sig.direction === 'BUY' ? '📈' : '📉';
+  const isInverted = (sig as any).meta?.inversion_applied === true;
+  const originalDir = (sig as any).meta?.original_direction;
 
   const lines: string[] = [];
+  if (isInverted) {
+    lines.push(`🔃 <b>INVERTED SIGNAL</b>${originalDir ? ` · was ${esc(originalDir)}` : ''}`);
+    lines.push('');
+  }
   lines.push(
     `${emoji} <b>${sig.direction} ${esc(sig.symbol)}</b> · ${esc(
       sig.timeframe || 'M15'

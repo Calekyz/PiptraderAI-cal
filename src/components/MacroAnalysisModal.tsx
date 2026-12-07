@@ -250,6 +250,7 @@ export const MacroAnalysisModal: React.FC<MacroAnalysisModalProps> = ({
                 const isBuy = sig.direction === 'BUY';
                 const isSell = sig.direction === 'SELL';
                 const isWait = sig.direction === 'WAIT';
+                const isInverted = /inverted by system|signal inverted/i.test(analysisText);
                 const pairMatch = analysisText.match(/([A-Z]{6}|XAUUSD)/);
                 const symbol = sig.symbol || (pairMatch ? pairMatch[1] : event.currency || 'USD');
                 return (
@@ -275,6 +276,11 @@ export const MacroAnalysisModal: React.FC<MacroAnalysisModalProps> = ({
                           {isBuy ? 'STRONG BUY' : isSell ? 'STRONG SELL' : 'WAIT FOR ENTRY'}
                         </div>
                         <div className="flex items-center gap-2 mt-1 flex-wrap">
+                          {isInverted && (
+                            <span className="text-[10px] font-bold uppercase font-mono px-2 py-0.5 rounded bg-amber-500 text-white">
+                              🔃 INVERTED
+                            </span>
+                          )}
                           <span className="text-xs font-bold font-mono px-2 py-0.5 rounded bg-black/10 dark:bg-white/10 text-gray-800 dark:text-gray-200">
                             {symbol}
                           </span>
