@@ -85,7 +85,7 @@ function formatCountdown(targetTs: number): string {
 export const NewsEventSignalModal: React.FC<Props> = ({ isOpen, onClose, events, user }) => {
   const [analysisText, setAnalysisText] = useState<string | null>(null);
   const [fundamentalDirection, setFundamentalDirection] = useState<'BUY' | 'SELL' | null>(null);
-  const [prediction, setPrediction] = useState<{ direction: 'BUY' | 'SELL' | 'WAIT'; confidence: number; reasoning: string; usdScore?: number; aiAgreed?: boolean; aiNote?: string | null } | null>(null);
+  const [prediction, setPrediction] = useState<{ direction: 'BUY' | 'SELL' | 'WAIT'; confidence: number; reasoning: string; usdScore?: number; aiAgreed?: boolean; aiNote?: string | null; isInverted?: boolean; originalDirection?: string } | null>(null);
   const [predictionMinutesAway, setPredictionMinutesAway] = useState<number | null>(null);
   const [tick, setTick] = useState(0);
   const [usdScore, setUsdScore] = useState<number>(0);
@@ -447,6 +447,11 @@ export const NewsEventSignalModal: React.FC<Props> = ({ isOpen, onClose, events,
                 <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   🔮 AI News Prediction · {predictionMinutesAway >= 0 ? `${predictionMinutesAway} min away` : `released ${Math.abs(predictionMinutesAway)} min ago`}
                 </div>
+                {prediction.isInverted && (
+                  <div className="inline-flex items-center gap-1 px-2 py-0.5 mb-1 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/40 text-[10px] font-bold uppercase tracking-wide">
+                    🔃 INVERTED{prediction.originalDirection ? ` · was ${prediction.originalDirection}` : ''}
+                  </div>
+                )}
                 <div className={`text-2xl sm:text-3xl font-black tracking-tight ${
                   prediction.direction === 'BUY'
                     ? 'text-emerald-600 dark:text-emerald-400'
@@ -534,7 +539,7 @@ export const NewsEventSignalModal: React.FC<Props> = ({ isOpen, onClose, events,
                 side={String(prediction.direction).toUpperCase() === 'SELL' ? 'sell' : 'buy'}
                 volume={0.1}
                 comment={'news_' + ((target as any)?.title || 'event').slice(0, 20)}
-                label={'Execute ' + String(prediction.direction).toUpperCase() + ' on ' + ((prediction as any).symbol || 'XAUUSD')}
+                label={'Execute ' + String(prediction.direction).toUpperCase() + (prediction.isInverted ? ' (🔃 INVERTED)' : '') + ' on ' + ((prediction as any).symbol || 'XAUUSD')}
               />
             </div>
           )}
@@ -548,9 +553,14 @@ export const NewsEventSignalModal: React.FC<Props> = ({ isOpen, onClose, events,
                 : 'bg-rose-500/5 border-rose-500/30'
             }`}>
               <span className="text-gray-600 dark:text-gray-400 font-medium">Expected Direction</span>
-              <span className={`font-bold font-mono ${
+              <span className={`font-bold font-mono flex items-center gap-1.5 ${
                 prediction.direction === 'BUY' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
               }`}>
+                {prediction.isInverted && (
+                  <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/40 text-[9px] font-bold">
+                    🔃 INVERTED
+                  </span>
+                )}
                 {prediction.direction} GOLD · {prediction.confidence}%
               </span>
             </div>
