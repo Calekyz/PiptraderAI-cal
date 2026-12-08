@@ -325,8 +325,11 @@ async function runNewsPredictionCheck(): Promise<void> {
     const emoji = dir === 'BUY' ? '🟢' : '🔴';
     const usd = Number(data.prediction.usdScore || 0);
     const safeReasoning = String(data.prediction.reasoning || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const isInverted = data.prediction.isInverted === true;
+    const origDir = String(data.prediction.originalDirection || '').toUpperCase();
 
     const lines = [
+      ...(isInverted ? [`🔃 <b>INVERTED SIGNAL</b>${origDir ? ` · was ${origDir}` : ''}`, ''] : []),
       `🔮 <b>T-15 MIN · ${data.event.title}</b>`,
       `<i>${data.event.currency} · ${minAway} min away</i>`,
       '',
